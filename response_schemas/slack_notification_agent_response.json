@@ -1,0 +1,28 @@
+{
+  "agent_name": "Slack Notification Agent",
+  "agent_id": "6997d29fd5fa166f31128676",
+  "description": "Posts formatted notification cards to the owner's designated Slack channel with event details, priority badges, and action links.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "slack_posted": "boolean",
+      "channel": "string",
+      "events_included": "number",
+      "message_ts": "string",
+      "post_timestamp": "string",
+      "status": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "slack_posted": true,
+      "channel": "#turo-notifications",
+      "events_included": 1,
+      "message_ts": "1708398745.000200",
+      "post_timestamp": "2026-02-20T03:19:05Z",
+      "status": "posted"
+    }
+  }
+}

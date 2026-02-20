@@ -1,0 +1,68 @@
+{
+  "agents": [
+    {
+      "agent_id": "6997d2b482553f2b07a0dc5c",
+      "name": "Turo Notification Manager",
+      "type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_agents": [
+        "6997d283d5fa166f31128674",
+        "6997d29eec13e822226889b3",
+        "6997d29fd5fa166f31128676"
+      ],
+      "tools": [],
+      "has_schedule": true
+    },
+    {
+      "agent_id": "6997d283d5fa166f31128674",
+      "name": "Turo Event Monitor Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_agents": [],
+      "tools": ["turo_api_custom"]
+    },
+    {
+      "agent_id": "6997d29eec13e822226889b3",
+      "name": "Email Notification Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [],
+      "tools": ["GMAIL_SEND_EMAIL"]
+    },
+    {
+      "agent_id": "6997d29fd5fa166f31128676",
+      "name": "Slack Notification Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [],
+      "tools": ["SLACK_CHAT_POST_MESSAGE", "SLACK_FIND_CHANNELS"]
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "6997d2b9399dfadeac37c255",
+      "agent_id": "6997d2b482553f2b07a0dc5c",
+      "agent_name": "Turo Notification Manager",
+      "cron_expression": "*/15 * * * *",
+      "timezone": "America/New_York",
+      "message": "Run the full monitoring sweep — fetch new Turo events from all sources and dispatch email and Slack notifications for any new activity detected.",
+      "is_active": true,
+      "next_run_time": "2026-02-19T22:30:00-05:00"
+    }
+  ],
+  "primary_agent_id": "6997d2b482553f2b07a0dc5c",
+  "pattern": "manager-subagent",
+  "created_at": "2026-02-20T03:19:21Z"
+}

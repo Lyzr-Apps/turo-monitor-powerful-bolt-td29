@@ -1,0 +1,61 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Check Now / Scheduled Trigger",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Turo Notification Manager",
+      "nodeCategory": "agent",
+      "agent_id": "6997d2b482553f2b07a0dc5c"
+    },
+    {
+      "id": "event_monitor_agent",
+      "type": "Agent",
+      "label": "Turo Event Monitor Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6997d283d5fa166f31128674"
+    },
+    {
+      "id": "email_agent",
+      "type": "Agent",
+      "label": "Email Notification Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6997d29eec13e822226889b3"
+    },
+    {
+      "id": "slack_agent",
+      "type": "Agent",
+      "label": "Slack Notification Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6997d29fd5fa166f31128676"
+    },
+    {
+      "id": "scheduler_node",
+      "type": "Conditional",
+      "label": "Scheduled: Every 15 min",
+      "nodeCategory": "conditional",
+      "schedule_id": "6997d2b9399dfadeac37c255"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Sweep Summary Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "scheduler_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "event_monitor_agent" },
+    { "source": "manager_agent", "target": "email_agent" },
+    { "source": "manager_agent", "target": "slack_agent" },
+    { "source": "event_monitor_agent", "target": "output_node" },
+    { "source": "email_agent", "target": "output_node" },
+    { "source": "slack_agent", "target": "output_node" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "agent_name": "Turo Event Monitor Agent",
+  "agent_id": "6997d283d5fa166f31128674",
+  "description": "Connects to Turo API to fetch latest account events (bookings, messages, cancellations, check-ins, reviews, modifications, payments), classifies each event by type and priority.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "events": [
+        {
+          "event_type": "string",
+          "priority": "string",
+          "summary": "string",
+          "timestamp": "string",
+          "details": {
+            "guest_name": "string",
+            "vehicle": "string",
+            "amount": "string",
+            "action_required": "string"
+          }
+        }
+      ],
+      "total_events": "number",
+      "fetch_timestamp": "string",
+      "status": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "events": [
+        {
+          "event_type": "booking_request",
+          "priority": "urgent",
+          "summary": "New booking request from John Doe for Tesla Model 3",
+          "timestamp": "2026-02-20T03:15:00Z",
+          "details": {
+            "guest_name": "John Doe",
+            "vehicle": "Tesla Model 3 - 2024",
+            "amount": "$245.00",
+            "action_required": "Review and approve booking within 4 hours"
+          }
+        }
+      ],
+      "total_events": 1,
+      "fetch_timestamp": "2026-02-20T03:19:00Z",
+      "status": "success"
+    }
+  }
+}
